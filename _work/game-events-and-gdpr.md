@@ -3,7 +3,7 @@ title: The event lake and GDPR retention
 short: Event lake and GDPR retention
 description: Bringing more of CubeCraft's game events into the raw event lake on Kafka, Spark and Apache Doris, and expiring user events after about three months for GDPR.
 where: Ziax · CubeCraft and Rocket
-period: 2024 – 2026
+period: 2024 – present
 started: "2024"
 rank: 7
 kind: data
