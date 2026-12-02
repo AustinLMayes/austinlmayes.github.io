@@ -17,7 +17,7 @@ stack: [Apache Kafka, Apache Spark, Apache Doris, MySQL, Kubernetes]
 
 ## The problem
 
-To know how players actually use what we ship, the team needs the events behind it, landed somewhere they can query. Some important events weren't making it in, some aggregations were quietly losing data, and anything tied to a player has to go away on time to stay within GDPR.
+To know how players actually use what we ship, the team needs the events behind it, landed somewhere they can query. Some important events weren't making it in, some aggregations were quietly losing data, and player events have to expire on time for GDPR.
 
 ## What I built
 
@@ -50,4 +50,4 @@ report.include(dropped)
 
 ## Why it matters
 
-Analytics are only as good as what makes it into them. More of the game is visible now, the gaps are reported instead of hidden, and player data leaves on schedule.
+Analytics are only as good as what makes it into them. More of the game is visible now, the gaps are reported instead of hidden, and user events expire on schedule.

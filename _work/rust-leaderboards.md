@@ -65,4 +65,4 @@ Both are counted apart from real mismatches now, so a genuine bug can't hide beh
 
 ## Why it matters
 
-Moving reads over is a flag flip backed by live data. The old path still answers whenever the new service errors or a board is cold, and any disagreement shows up in the metrics.
+Moving reads over is a flag flip backed by live data. The old path still answers whenever the new service errors or a board is cold or still loading, and sampled shadow reads flag disagreements in the metrics.

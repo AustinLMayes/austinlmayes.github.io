@@ -23,7 +23,7 @@ With millions of players a month, a bad change reaches a lot of people very quic
 - The A/B testing and feature-flag system CubeCraft and Rocket both run on
 - Rollouts with a flag and a fallback: new paths sit behind a flag and the old path takes over if the new one is cold or erroring
 - Shadow mode, where a new check runs and reports what it would have done before it's allowed to enforce
-- Per-check flags for CubeCraft's anticheat (aimbot, autoclicker, airspeed, chat and more), per edition, so each detection is tuned on its own on Java and Bedrock
+- Per-check flags for CubeCraft's anticheat, so each detection is tuned on its own on Java and Bedrock
 
 {% include flow.html steps="Check runs::flag + player|Mode?::off, shadow or enforce|Shadow::record what it would have done|Enforce::act on it" %}
 

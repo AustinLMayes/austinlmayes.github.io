@@ -32,7 +32,7 @@ Game servers send a steady stream of writes to Rocket, like progress and XP. Whe
 -- runs inside Redis, atomically
 function apply_once(write_id, key, delta, ttl):
     existing = GET "write:" .. write_id
-    if existing ~= nil then
+    if existing then                          -- a missing key comes back as false
         return existing                      -- a retry: same answer, no change
     end
     new_value = INCRBY key delta
@@ -51,4 +51,4 @@ retry(max = 3, on = Timeout):
 
 ## Why it matters
 
-Retrying is the right call on a flaky network, and now it's safe. Game servers can retry a timed-out write without counting it twice, and nobody has to guess whether it went through.
+Retrying is the right call on a flaky network, and now it's safe. Inside the dedupe window, game servers can retry a timed-out write without counting it twice, and nobody has to guess whether it went through.

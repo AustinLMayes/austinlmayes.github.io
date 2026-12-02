@@ -33,6 +33,7 @@ defaults:
       type: work
     values:
       layout: work
+      date: "2026-12-02 12:00:00 -0600"
 
 collections:
   work:
