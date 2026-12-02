@@ -27,7 +27,7 @@ CubeCraft's old stats system only saved a player's stats when their game ended. 
 - A migration of every player's existing stats onto it, which is more than 100 million players
 - A drift check that flagged anyone whose numbers moved a lot in the move (think "I lost thousands of wins"), and a re-run for every migration that failed or drifted
 
-The first pass migrated more than 99% of players cleanly. The rest, about 1%, failed for ordinary reasons like lag, bad old data or a crash at the wrong moment. At this scale that was still more than a million people, so the re-processing mattered as much as the main run.
+The first pass migrated more than 99% of players cleanly. The rest, just under 1%, failed for ordinary reasons like lag, bad old data or a crash at the wrong moment. At this scale that was still about 1.2 million people, so the re-processing mattered as much as the main run.
 
 {% include flow.html steps="Old stats::saved at game end|Migrate::every player, in batches|Drift check::flag big differences|Re-run::failed and drifted players|Live::stats in ~30 s" %}
 

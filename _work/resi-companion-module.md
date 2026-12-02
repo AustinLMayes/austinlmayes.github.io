@@ -42,7 +42,7 @@ fn ensure_token():
         customer = get("/api_v2.svc/users/me").customerId
 
 fn statuses():
-    if cache.any(e -> now() - e.lastUpdate > 20s):
+    if cache.empty or cache.any(e -> now() - e.lastUpdate > 20s):
         ensure_token()
         cache = get("/api/v3/customers/" + customer + "/encoders/status?wide=true")
     return cache

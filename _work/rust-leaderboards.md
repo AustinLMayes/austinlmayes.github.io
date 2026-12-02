@@ -1,7 +1,7 @@
 ---
 title: Rewriting CubeCraft's leaderboards in Rust, behind shadow reads
 short: Rust leaderboard rewrite
-description: How I rebuilt Rocket's leaderboards as an in-memory Rust gRPC service and proved it matched the old Java and PostgreSQL path on live traffic first.
+description: How I rebuilt Rocket's leaderboards as an in-memory Rust gRPC service and checked it against the old Java and PostgreSQL path on live traffic first.
 where: Ziax · CubeCraft and Rocket
 period: 2026
 started: "2026"
@@ -65,4 +65,4 @@ Both are counted apart from real mismatches now, so a genuine bug can't hide beh
 
 ## Why it matters
 
-Moving reads over is a flag flip backed by live data, and the old path is still there if the two ever disagree.
+Moving reads over is a flag flip backed by live data. The old path still answers whenever the new service errors or a board is cold, and any disagreement shows up in the metrics.

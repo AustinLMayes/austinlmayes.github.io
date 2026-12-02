@@ -1,7 +1,7 @@
 ---
 title: The event lake and GDPR retention
 short: Event lake and GDPR retention
-description: Bringing more of CubeCraft's game events into the raw event lake on Kafka, Spark and Apache Doris, and expiring user events after 89 days for GDPR.
+description: Bringing more of CubeCraft's game events into the raw event lake on Kafka, Spark and Apache Doris, and expiring user events after about three months for GDPR.
 where: Ziax · CubeCraft and Rocket
 period: 2024 – 2026
 started: "2024"
@@ -9,7 +9,7 @@ rank: 7
 kind: data
 stats:
   - {value: "3.5B+", label: "rows in the Apache Doris analytics store"}
-  - {value: "89 days", label: "retention for user events"}
+  - {value: "~3 months", label: "retention for user events"}
 group: ziax
 order: 5
 stack: [Apache Kafka, Apache Spark, Apache Doris, MySQL, Kubernetes]
@@ -24,9 +24,9 @@ To know how players actually use what we ship, the team needs the events behind 
 - Pipelines from Kafka and MySQL into Spark jobs that write into Apache Doris, where the team queries them
 - Game-creation, chat and stat-change events brought into the raw event lake, stamped with event time rather than arrival time
 - The Spark event processor now reports the aggregations it had been silently dropping on null values, instead of losing them
-- User events expire after 89 days, so GDPR retention happens on its own
+- User events expire automatically after about three months, for GDPR retention
 
-{% include flow.html steps="Game servers::emit events|Kafka::topics per event type|Spark::parse, stamp event time, aggregate|Apache Doris::raw lake + reports|Retention::user events expire at 89 days" %}
+{% include flow.html steps="Game servers::emit events|Kafka::topics per event type|Spark::parse, stamp event time, aggregate|Apache Doris::raw lake + reports|Retention::user events expire at ~3 months" %}
 
 ## Two of the fixes in pseudocode
 

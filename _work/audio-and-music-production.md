@@ -14,7 +14,6 @@ stats:
   - {value: "4", label: "GPC Worship singles"}
 group: church
 order: 0
-languages: [Python, Ruby]
 stack: [Pro Tools, PTSL, Python, Behringer WING, Dante, Aviom, Shure Wireless Workbench, Multitracks.com]
 links:
   - label: Between Sundays on Apple Podcasts

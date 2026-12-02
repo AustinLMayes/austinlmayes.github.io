@@ -1,14 +1,14 @@
 ---
 title: The Spark job alert that paged nothing
 short: The Spark job alert that paged nothing
-description: A Spark job failed all 8 of its daily runs for a week and nobody was paged. Why, and how I rewrote the alerts to fire on real failures and clear on their own.
+description: A Spark job failed every run for a week and nobody was paged. Why, and how I rewrote the alerts to fire on real failures and clear on their own.
 where: Ziax · CubeCraft and Rocket
 period: 2026
 started: "2026"
 rank: 5
 kind: platform
 stats:
-  - {value: "8 of 8", label: "daily runs failed for a week with no page, before the fix"}
+  - {value: "1 week", label: "of failed runs with no page, before the fix"}
 group: ziax
 order: 3
 stack: [Apache Spark, Kubernetes, Prometheus, PromQL, Grafana, Apache Doris]
@@ -18,7 +18,7 @@ stack: [Apache Spark, Kubernetes, Prometheus, PromQL, Grafana, Apache Doris]
 
 CubeCraft's analytics run as Spark jobs on Kubernetes. The alert for them keyed on failed driver pods. A failed driver pod sticks around until the operator reaps it, so one bad run kept the alert firing for hours. It got noisy enough that it was muted.
 
-Meanwhile one Spark app failed all 8 of its daily runs over a week, and nobody got paged.
+Meanwhile one Spark app failed every run for a week, and nobody got paged.
 
 ## What I built
 

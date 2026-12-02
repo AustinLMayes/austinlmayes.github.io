@@ -20,9 +20,9 @@ Game servers send a steady stream of writes to Rocket, like progress and XP. Whe
 
 - Every write carries an ID the game server picks once and reuses on every retry
 - A Redis Lua script checks for that ID, applies the write, and records the ID with a TTL in one atomic step, so two copies arriving at once can't both slip through
-- A repeat of a write it has already seen gets the existing state back instead of being applied again
+- A repeat of a write it has already seen gets the original result back instead of being applied again
 
-{% include flow.html steps="Game server::write with ID w-123|Rocket::forwards to the script|Redis Lua::seen w-123?|First time::apply, record ID with TTL|Seen before::return the stored result" caption="One round trip, atomic in Redis, so a retry can never double count." %}
+{% include flow.html steps="Game server::write with ID w-123|Rocket::forwards to the script|Redis Lua::seen w-123?|First time::apply, record ID with TTL|Seen before::return the stored result" caption="One round trip, atomic in Redis, so a retry inside the dedupe window can't double count." %}
 
 ## The idea in pseudocode
 
@@ -40,6 +40,8 @@ function apply_once(write_id, key, delta, ttl):
     return new_value
 ```
 
+<p class="meta">A sketch of the idea, not the production code.</p>
+
 ```text
 // the game server side
 id = new_write_id()
@@ -49,4 +51,4 @@ retry(max = 3, on = Timeout):
 
 ## Why it matters
 
-Retrying is the right call on a flaky network, and now it's safe. Game servers can retry as much as they need to, and nobody has to guess whether a timed-out write went through.
+Retrying is the right call on a flaky network, and now it's safe. Game servers can retry a timed-out write without counting it twice, and nobody has to guess whether it went through.

@@ -54,6 +54,3 @@ after all plugins:
         Env.substitute(file)
 ```
 
-## What I took from it
-
-It was the first time I ran game servers on Kubernetes, which is a lot of what I do now.
