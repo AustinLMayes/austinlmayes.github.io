@@ -1,0 +1,8 @@
+{% assign steps = include.steps | split: "|" %}
+<figure class="flow">
+  <ol>
+    {% for s in steps %}{% assign parts = s | split: "::" %}<li><strong>{{ parts[0] | strip }}</strong>{% if parts[1] %}<span>{{ parts[1] | strip }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

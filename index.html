@@ -1,4 +1,53 @@
 ---
-layout: default
+person_jsonld: true
 ---
-<p>Hello, I'm Austin Mayes, and I need to add stuff here.</p>
+<section aria-labelledby="intro">
+  <h1 id="intro">Austin Mayes</h1>
+  <p class="lede">Backend and platform engineer in Nashville, TN. I build backend services, data pipelines and the Kubernetes platform they run on, for products used by millions of people a month.</p>
+</section>
+
+<section class="hire" aria-labelledby="hire">
+  <h2 id="hire">I'm looking for my next role</h2>
+  <p>Backend, platform or data engineering, remote or in Nashville. Full-time or contract. If your team needs someone who can ship services, run the platform under them and see how they're used, I'd like to hear about it.</p>
+  <p>I'm also open to audio and production work, which I've been doing since 2012: producing, recording and mixing music and podcasts, editing, and post-production. <a href="/work/audio-and-music-production/">Here's what I've done</a>.</p>
+  <a class="cta" href="mailto:{{ site.email }}">Email me</a>
+  <a class="cta alt" href="{{ site.resume_pdf }}">Résumé (PDF)</a>
+  <a class="cta alt" href="{{ site.linkedin_url }}" rel="me">LinkedIn</a>
+</section>
+
+<section aria-labelledby="about">
+  <h2 id="about">About me</h2>
+  <p>I've been writing code for more than ten years. Right now I'm a technical lead at Ziax, where I build the backend for CubeCraft, one of the biggest Minecraft networks, with millions of players a month and 50K+ online at once at its peak.</p>
+  <p>The work I like best is replacing something that works with something better, and proving it's better before anyone notices the switch. I also probably enjoy deleting code more than I should.</p>
+  <ul>
+    <li>Backend services in Java and Rust, with gRPC and GraphQL APIs on PostgreSQL, MySQL and Redis</li>
+    <li>Platform work: Kubernetes on OpenShift, GitOps with Argo CD, Terraform, monitoring and on-call</li>
+    <li>Data pipelines on Kafka, Spark and Apache Doris</li>
+    <li>Rolling out risky changes safely, with feature flags, A/B tests and shadow reads</li>
+    <li>Leading a remote team: setting priorities, reviewing code, hiring and onboarding</li>
+    <li>Developer tooling, including a system that runs and supervises Claude Code agents</li>
+  </ul>
+</section>
+
+<section aria-labelledby="selected">
+  <h2 id="selected">Selected work</h2>
+  {% include kind-legend.html %}
+  {% include work-cards.html limit=10 two=true %}
+  <p><a href="/work/">See all {{ site.work | size }} projects</a>, including open-source work and earlier game networks.</p>
+</section>
+
+<section aria-labelledby="church">
+  <h2 id="church">Church, audio and production</h2>
+  <p>I've worked on audio and production at my church, Goodlettsville Pentecostal Church, since 2012. That's 14 years of Sundays. I produce, record and mix our podcast, <em>Between Sundays</em> (93 episodes since 2023), did assistant mixing and pre- and post-production on every GPC Worship single, and I write the tools that tie Planning Center, lighting, audio, ProPresenter and the live stream together on a Sunday.</p>
+  {% include work-cards.html group="church" two=true %}
+</section>
+
+<section aria-labelledby="links">
+  <h2 id="links">Find me</h2>
+  <ul class="links">
+    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    <li><a href="{{ site.github_url }}" rel="me">GitHub</a></li>
+    <li><a href="{{ site.linkedin_url }}" rel="me">LinkedIn</a></li>
+    <li><a href="/resume/">Résumé</a></li>
+  </ul>
+</section>

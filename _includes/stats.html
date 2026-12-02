@@ -1,0 +1,6 @@
+{% if page.stats %}
+<ul class="stats" aria-label="Key numbers">
+  {% for s in page.stats %}<li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}

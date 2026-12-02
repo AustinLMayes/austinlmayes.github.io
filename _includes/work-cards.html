@@ -1,0 +1,12 @@
+{% if include.group %}{% assign items = site.work | where: "group", include.group | sort: "order" %}{% else %}{% assign items = site.work | sort: "rank" %}{% endif %}{% if include.limit %}{% assign items = items | slice: 0, include.limit %}{% endif %}
+<ul class="cards{% if include.two %} two{% endif %}">
+  {% for w in items %}{% assign k = site.data.kinds[w.kind] %}
+  <li class="kind-{{ w.kind }}">
+    <p class="chip">{{ k.label }}</p>
+    <h3><a href="{{ w.url }}">{{ w.short }}</a></h3>
+    {% if w.stats %}{% assign s = w.stats | first %}<p class="card-stat"><strong>{{ s.value }}</strong> {{ s.label }}</p>{% endif %}
+    <p>{{ w.description }}</p>
+    <p class="when">{{ w.where }} · {{ w.period }}</p>
+  </li>
+  {% endfor %}
+</ul>

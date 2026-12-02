@@ -1,0 +1,20 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.repo or page.languages %}SoftwareSourceCode{% else %}CreativeWork{% endif %}",
+  "name": {{ page.short | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ site.url }}{{ page.url }}",
+  {% if page.repo %}"codeRepository": {{ page.repo | jsonify }},
+  {% endif %}{% if page.languages %}"programmingLanguage": {{ page.languages | jsonify }},
+  {% endif %}"keywords": {{ page.stack | join: ", " | jsonify }},
+  {% if page.started %}"dateCreated": {{ page.started | jsonify }},{% endif %}
+  "creator": {
+    "@type": "Person",
+    "@id": "{{ site.url }}/#person",
+    "name": "Austin Mayes",
+    "url": "{{ site.url }}/"
+  }
+}
+</script>

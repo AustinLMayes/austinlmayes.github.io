@@ -1,1 +1,57 @@
-theme: jekyll-theme-tactile
+title: Austin Mayes
+tagline: Backend and Platform Engineer
+description: >-
+  Austin Mayes is a backend and platform engineer in Nashville, TN, open to new
+  roles. Java, Rust, Kubernetes, Kafka and Spark, for products used by millions.
+url: https://austinlmayes.com
+baseurl: ""
+lang: en_US
+email: hello@austinlm.me
+locality: Nashville, TN
+github_url: https://github.com/AustinLMayes
+linkedin_url: https://www.linkedin.com/in/austinlmayes/
+resume_pdf: /files/Resume.pdf
+
+author:
+  name: Austin Mayes
+  url: https://austinlmayes.com
+
+social:
+  name: Austin Mayes
+  links:
+    - https://github.com/AustinLMayes
+    - https://www.linkedin.com/in/austinlmayes/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/images/og.png
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: work
+
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+permalink: pretty
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .claude
+  - .bundle
+  - .sass-cache
+  - .jekyll-cache
+  - tools

@@ -1,0 +1,7 @@
+backend: {label: Backend, short: BE}
+platform: {label: Platform and reliability, short: PL}
+data: {label: Data, short: DA}
+ai: {label: AI and developer tools, short: AI}
+oss: {label: Open source, short: OS}
+production: {label: Production tech, short: PT}
+leadership: {label: Leadership, short: LD}

@@ -1,0 +1,37 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#person",
+  "name": "Austin Mayes",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/assets/images/og.png",
+  "jobTitle": "Backend and Platform Engineer",
+  "description": {{ site.description | jsonify }},
+  "email": "mailto:{{ site.email }}",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nashville",
+    "addressRegion": "TN",
+    "addressCountry": "US"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Trevecca Nazarene University"
+  },
+  "sameAs": [
+    "{{ site.github_url }}",
+    "{{ site.linkedin_url }}"
+  ],
+  "knowsAbout": [
+    "Java", "Rust", "Go", "Ruby", "Quarkus", "gRPC", "GraphQL",
+    "Kubernetes", "OpenShift", "Helm", "Kustomize", "Argo CD", "Terraform",
+    "Apache Kafka", "Apache Spark", "Apache Doris",
+    "PostgreSQL", "MySQL", "Redis",
+    "Prometheus", "Grafana",
+    "A/B testing", "Feature flags",
+    "Backend engineering", "Platform engineering", "Data engineering",
+    "Audio mixing", "Music production", "Podcast production", "Pro Tools", "Live sound"
+  ]
+}
+</script>
